@@ -1,3 +1,87 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
 :root{--bg:#f4f1eb;--ink:#171922;--red:#c51f3a;--muted:#777985;--dark:#11131a;--line:#dedbd4}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}a{color:inherit;text-decoration:none}.top{height:74px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;background:#11131a;color:white;position:sticky;top:0;z-index:10}.brand{font-weight:900;letter-spacing:.1em;font-size:14px}.brand b,footer b{color:#ff4562}nav{display:flex;gap:26px;font-size:13px;color:#d4d5da}nav.open{display:flex}nav a:hover{color:#ff526a}.menu{display:none;background:none;border:0;color:white;font-size:24px}.hero{padding:70px 9vw 78px;display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center;min-height:570px;background:radial-gradient(circle at 75% 30%,#e8d8d0,transparent 35%),var(--bg)}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.19em;color:var(--red)}h1,h2{font-size:clamp(42px,6vw,78px);line-height:.98;letter-spacing:-.055em;margin:18px 0 24px}h1 em,h2 em{font-family:'Playfair Display',serif;font-weight:600;color:var(--red)}.hero-copy>p:not(.eyebrow){max-width:470px;color:#555762;line-height:1.8;font-size:17px}.button{display:inline-flex;align-items:center;gap:28px;background:var(--red);color:white;border:0;border-radius:4px;padding:16px 21px;font-weight:800;margin:18px 0;cursor:pointer}.button span{font-size:22px}.hero small{display:block;color:#888;font-size:11px}.hero-photo{height:420px;position:relative;max-width:430px;justify-self:center;width:100%}.hero-photo img{width:100%;height:100%;object-fit:cover;border-radius:5px;box-shadow:18px 18px 0 #c51f3a}.photo-tag{position:absolute;bottom:22px;left:-25px;background:#11131a;color:white;padding:13px 18px;font-size:10px;font-weight:800;letter-spacing:.13em}.ticker{background:var(--red);color:white;text-align:center;padding:15px;font-size:11px;letter-spacing:.2em;font-weight:800}.section{padding:92px 8vw}.section-head{max-width:720px;margin-bottom:42px}.section-head h2{font-size:clamp(36px,5vw,62px)}.section-head>p:last-child{color:var(--muted);line-height:1.7}.rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.rule{background:#fff;border:1px solid var(--line);padding:24px;border-radius:7px;min-height:185px}.rule .num{color:var(--red);font-weight:900;font-size:11px}.rule h3{margin:12px 0 8px;font-size:20px}.rule p,.diagram p,.player p{color:#666975;line-height:1.65;font-size:13px;margin:0}.dark{background:var(--dark);color:white}.dark .section-head>p:last-child{color:#a7a9b2}.diagram-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.diagram{background:#1b1e28;border:1px solid #303440;border-radius:8px;overflow:hidden;padding-bottom:22px}.diagram img{width:100%;display:block}.diagram h3,.diagram p{margin-left:22px;margin-right:22px}.diagram h3{margin-top:20px}.diagram p{color:#b4b6bf}.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}.tab{border:1px solid #c9c5bd;background:transparent;padding:10px 15px;border-radius:30px;cursor:pointer;font-weight:700}.tab.active{background:#171922;color:#fff;border-color:#171922}.club-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.club{background:#fff;border:1px solid var(--line);padding:15px 10px;border-radius:7px;display:flex;align-items:center;gap:12px;min-height:90px}.club img{width:48px;height:54px;object-fit:contain}.club strong{font-size:12px}.club small{display:block;color:#858792;font-size:10px;margin-top:5px}.note{font-size:11px;color:#898b94;line-height:1.6;margin-top:20px}.search{width:100%;max-width:440px;padding:15px 17px;border-radius:5px;border:1px solid #454956;background:#1b1e28;color:white;margin-bottom:24px}.player-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.player{background:#1b1e28;border:1px solid #303440;border-radius:7px;overflow:hidden}.player img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.player .body{padding:16px}.player h3{margin:0 0 5px;font-size:16px}.player small{display:block;color:#ff8797;font-size:11px;margin-bottom:10px}.player p{color:#b4b6bf}.story{display:grid;grid-template-columns:1fr .9fr;gap:6vw;align-items:center}.story h2{font-size:clamp(36px,4vw,55px)}.story p{color:#60636d;line-height:1.8;font-size:14px}.story>img{width:100%;height:390px;object-fit:cover;border-radius:6px}.signature{font-family:'Playfair Display',serif;font-style:italic;color:var(--red)!important;font-size:18px!important}.memory-strip{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:28px}.memory-strip img{width:100%;height:230px;object-fit:cover;border-radius:6px}.quiz-section{background:#eee9e1}.quiz-card{max-width:680px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:30px}.quiz-progress{display:flex;justify-content:space-between;color:#888;font-size:12px}.quiz-card h3{font-size:23px;margin:30px 0 20px}.answer{display:block;width:100%;text-align:left;background:#f7f5f1;border:1px solid #e3dfd8;border-radius:5px;padding:14px;margin:9px 0;cursor:pointer}.answer:hover{border-color:var(--red)}.answer.correct{background:#e5f4e9;border-color:#55a66c}.answer.wrong{background:#fae6e8;border-color:#d45a69}#feedback{min-height:25px;font-size:13px;color:#626570}#next:disabled{opacity:.4;cursor:not-allowed}footer{background:#11131a;color:white;padding:35px 8vw}footer>div{font-weight:900;letter-spacing:.12em}footer p{color:#a6a8b1;font-size:12px}
 @media(max-width:850px){nav{display:none;position:absolute;top:74px;left:0;right:0;background:#11131a;padding:20px;flex-direction:column}.menu{display:block}.hero{grid-template-columns:1fr;padding:55px 7vw}.hero-photo{height:360px}.section{padding:65px 6vw}.club-grid{grid-template-columns:repeat(3,1fr)}.player-grid{grid-template-columns:repeat(2,1fr)}.rule-grid{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:1fr}.story>img{height:300px}}@media(max-width:520px){.hero-photo{height:300px}.rule-grid,.diagram-grid{grid-template-columns:1fr}.club-grid{grid-template-columns:repeat(2,1fr);gap:8px}.club{padding:10px 7px;gap:7px}.club img{width:39px;height:46px}.club strong{font-size:10px}.player-grid{gap:9px}.player .body{padding:11px}.player h3{font-size:14px}.memory-strip img{height:150px}.quiz-card{padding:20px}}
+
+/* Personal Bayern story and featured player portraits */
+.bayern-feature{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch;background:#171b26;border:1px solid #303747;border-radius:22px;overflow:hidden}
+.bayern-feature>img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.bayern-copy{padding:30px 32px;align-self:center}
+.bayern-copy p{line-height:1.75;color:#e3e5eb}
+.crest{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 42%,#c8102e 43% 62%,#fff 63%);color:#163b78;font-weight:900;margin-bottom:20px;border:3px solid #fff;box-shadow:0 0 0 2px #c8102e}
+.personal-player-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.personal-player{background:#1b202c;border:1px solid #343b4c;border-radius:20px;overflow:hidden}
+.personal-player img{width:100%;height:310px;object-fit:cover;object-position:center 25%;display:block;background:#252b37}
+.personal-player>div{padding:22px}
+.personal-player span{font-size:11px;letter-spacing:1.3px;color:#d7a84c;font-weight:800}
+.personal-player h3{font-size:23px;margin:10px 0}
+.personal-player p{line-height:1.65;color:#d9dce4}
+.personal-player .match-fact{font-size:13px;color:#aeb6c6;border-top:1px solid #343b4c;padding-top:12px}
+@media(max-width:850px){.bayern-feature{grid-template-columns:1fr}.bayern-feature>img{min-height:240px;max-height:320px}.personal-player-grid{grid-template-columns:1fr}.personal-player img{height:360px}}
+
+/* Personal story expansion */
+.bayern-feature{border-radius:8px;background:#151a25;border-color:#30394b}
+.bayern-feature>img{min-height:440px}
+.bayern-copy{padding:clamp(24px,4vw,48px)}
+.bayern-crest{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:50%;padding:5px;margin-bottom:16px}
+.tenure{margin-top:26px;padding-top:20px;border-top:1px solid #3b4352;display:grid;gap:5px}
+.tenure span,.favourite-club span{font-size:10px;letter-spacing:.16em;font-weight:800;color:#d7a84c}
+.tenure strong{font-family:'Playfair Display',serif;font-size:42px;color:#fff}
+.tenure strong b{color:#e4b84e}
+.tenure small{color:#aeb6c6;font-size:12px}
+.personal-player-grid{align-items:stretch}
+.personal-player{border-radius:8px;background:#191e29}
+.personal-player img{height:360px}
+.personal-player h4{font-size:15px;line-height:1.5;color:#f2c66d;margin:0 0 14px}
+.personal-player p{font-size:14px}
+.personal-player .match-fact{font-size:12px}
+.favourites-section{background:#f1eee8}
+.favourite-club-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.favourite-club{background:#fff;border:1px solid #e1ddd5;border-radius:8px;padding:24px 18px;min-height:245px;display:flex;flex-direction:column;align-items:flex-start}
+.favourite-club img{width:76px;height:76px;object-fit:contain;margin-bottom:18px}
+.favourite-club h3{font-size:21px;margin:8px 0}
+.favourite-club p{font-size:13px;line-height:1.6;color:#686b74;margin:0}
+.favourite-club.bayern-club{background:#171b26;color:white;border-color:#171b26}
+.favourite-club.bayern-club p{color:#c3c6ce}
+.yellow-quote{margin-top:24px;padding:25px 30px;background:#f4d66c;color:#25231c;font-family:'Playfair Display',serif;font-size:clamp(18px,2.2vw,25px);line-height:1.45;border-radius:7px}
+.ucl-section{background:#10131b}
+.ucl-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:center}
+.ucl-photo{height:500px;position:relative;overflow:hidden;border-radius:8px;background:#242a36}
+.ucl-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.ucl-photo span{position:absolute;left:18px;bottom:18px;background:#d8b45c;color:#151515;padding:9px 13px;font-size:10px;font-weight:900;letter-spacing:.18em}
+.ucl-copy h2{font-size:clamp(42px,5vw,65px)}
+.ucl-copy>p:not(.eyebrow){color:#d2d5dd;line-height:1.8;font-size:15px}
+.personal-story-section{background:#f5f1e9}
+.personal-story{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:start}
+.personal-story>img{width:100%;height:620px;object-fit:cover;object-position:center;border-radius:8px;position:sticky;top:100px}
+.story-text p{font-size:15px;line-height:1.9;color:#555964;margin:0 0 17px}
+.story-text .story-last{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--red);margin-top:26px}
+.dreams{margin-top:76px;padding-top:42px;border-top:1px solid #d9d4ca}
+.dream-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+.dream-grid article{background:#fff;padding:25px;border-radius:7px;border:1px solid #e4dfd6}
+.dream-grid article span{color:var(--red);font-size:11px;font-weight:900;letter-spacing:.1em}
+.dream-grid h3{font-size:20px;margin:18px 0 8px}
+.dream-grid p{color:#686b74;line-height:1.65;font-size:13px;margin:0}
+.closing-line{text-align:center;font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,30px);line-height:1.5;margin:55px auto 0;max-width:850px}
+.closing-line span{color:#e83e58}
+.club-monogram{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;background:#242a36;color:#f4d66c;font-weight:900;font-size:12px;letter-spacing:-.04em}
+.club img{display:none}
+.player-monogram{height:155px;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#343d50,#171b25 70%);font-family:'Playfair Display',serif;font-size:48px;color:#d7b45d;letter-spacing:.04em}
+.player img{display:none}
+@media(max-width:850px){
+ .favourite-club-grid{grid-template-columns:repeat(2,1fr)}
+ .ucl-layout,.personal-story{grid-template-columns:1fr}
+ .ucl-photo{height:380px}
+ .personal-story>img{position:static;height:420px;grid-row:1}
+ .dream-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .favourite-club-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .favourite-club{padding:16px 12px;min-height:220px}
+ .favourite-club img{width:58px;height:58px}
+ .favourite-club h3{font-size:17px}
+ .favourite-club p{font-size:12px}
+ .ucl-photo{height:310px}
+ .personal-player img{height:330px}
+ .personal-story>img{height:300px}
+ .tenure strong{font-size:36px}
+}
