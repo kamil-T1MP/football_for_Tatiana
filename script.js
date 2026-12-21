@@ -31,3 +31,64 @@ const select=document.getElementById('ballonYear'),winner=document.getElementByI
 select.innerHTML=Object.keys(ballon).sort((a,b)=>b-a).map(y=>`<option value="${y}">${y}</option>`).join('');
 function showWinner(){const y=select.value;winner.textContent=ballon[y];}
 select.addEventListener('change',showWinner);showWinner();
+
+// Photo catalogue: only named, individually verified Wikimedia Commons files are mapped here.
+const playerPhotos={
+  'Криштиану Роналду':'https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_20120609.jpg',
+  'Томас Мюллер':'https://commons.wikimedia.org/wiki/Special:FilePath/Thomas_M%C3%BCller_20120609.jpg',
+  'Майкл Олисе':'https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Olise_bayern_2025.jpg',
+  'Гарри Кейн':'https://commons.wikimedia.org/wiki/Special:FilePath/England_striker_Harry_Kane_%2822695723477%29.jpg',
+  'Лионель Месси':'https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi.jpg',
+  'Килиан Мбаппе':'https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_2017.jpg',
+  'Эрлинг Холанд':'https://commons.wikimedia.org/wiki/Special:FilePath/Erling_Haaland_2023.jpg',
+  'Ламин Ямаль':'https://commons.wikimedia.org/wiki/Special:FilePath/Lamine_Yamal_in_2025.jpg',
+  'Мануэль Нойер':'https://commons.wikimedia.org/wiki/Special:FilePath/Manuel_Neuer_2020.jpg',
+  'Джамал Мусиала':'https://commons.wikimedia.org/wiki/Special:FilePath/Klostermann_and_Musiala_2022.jpg',
+  'Деклан Райс':'https://commons.wikimedia.org/wiki/Special:FilePath/Declan_Rice.jpg',
+  'Педри':'https://commons.wikimedia.org/wiki/Special:FilePath/Pedri.jpg',
+  'Мартин Эдегор':'https://commons.wikimedia.org/wiki/Special:FilePath/Martin_%C3%98degaard.JPG',
+  'Уильям Салиба':'https://commons.wikimedia.org/wiki/Special:FilePath/1_william_saliba_arsenal_2025.jpg',
+  'Алессандро Бастони':'https://commons.wikimedia.org/wiki/Special:FilePath/Bastoni_2021.jpg',
+  'Кевин Де Брёйне':'https://commons.wikimedia.org/wiki/Special:FilePath/De_Bruyne.jpg',
+  'Федерико Вальверде':'https://commons.wikimedia.org/wiki/Special:FilePath/Federico_Valverde_20171010.jpg',
+  'Антуан Гризманн':'https://commons.wikimedia.org/wiki/Special:FilePath/Antoine_Griezmann_%2851100409504%29.jpg',
+  'Хулиан Брандт':'https://commons.wikimedia.org/wiki/Special:FilePath/Julian-Brandt.jpg'
+};
+function renderPlayersWithPhotos(q=''){
+ const list=players.filter(p=>(p.name+' '+p.club+' '+p.position).toLowerCase().includes(q.toLowerCase()));
+ document.getElementById('playerGrid').innerHTML=list.map(p=>{
+  const photo=playerPhotos[p.name];
+  return `<article class="player player-photo-card">${photo?`<img class="player-photo" src="${photo}" alt="${p.name}" loading="lazy">`:`<div class="player-photo-missing">ФОТО<br>В ПОДБОРКЕ</div>`}<div class="player-card-copy"><h3>${p.name}</h3><small>${p.club} · ${p.position}</small><p>${p.bio}</p>${photo?'<a class="photo-source" href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>':'<small class="photo-status">Не подменяем фото заглушкой</small>'}</div></article>`;
+ }).join('')||'<p>Ничего не найдено.</p>';
+}
+renderPlayersWithPhotos();
+document.getElementById('playerSearch').addEventListener('input',e=>renderPlayersWithPhotos(e.target.value));
+
+// Interactive 4-3-3 position explainer.
+const positionInfo={
+ gk:['Вратарь · ВР','Последний рубеж обороны. Ловит и отбивает удары, руководит защитой и начинает атаки точной передачей.',['Реакция','Игра руками','Командование']],
+ lb:['Левый защитник · ЛЗ','Закрывает левый фланг в обороне, страхует центральных защитников и подключается в атаку, создавая ширину.',['Отбор','Скорость','Навесы']],
+ cb:['Центральный защитник · ЦЗ','Защищает пространство перед воротами, выигрывает единоборства, перехватывает передачи и начинает розыгрыш мяча.',['Позиция','Единоборства','Первый пас']],
+ rb:['Правый защитник · ПЗ','Отвечает за правый фланг: останавливает вингера соперника и помогает своей команде продвигать мяч вперёд.',['Скорость','Отбор','Выносливость']],
+ dm:['Опорный полузащитник · ОП','Играет перед защитой. Перекрывает передачи, подбирает мячи, помогает выйти из прессинга и задаёт направление первой атаке.',['Чтение игры','Отбор','Пас']],
+ cm:['Центральный полузащитник · ЦП','Связывает оборону и атаку: предлагает себя под передачу, двигает мяч, помогает прессинговать и возвращается назад.',['Выносливость','Пас','Обзор поля']],
+ am:['Атакующий полузащитник · АП','Ищет свободные зоны между линиями, создаёт моменты, отдаёт последний пас и может сам завершать атаки.',['Креатив','Дриблинг','Последний пас']],
+ lw:['Левый вингер · ЛВ','Растягивает оборону по левому краю, обыгрывает защитника, смещается в центр или делает передачу в штрафную.',['Дриблинг','Скорость','Обострение']],
+ st:['Центральный нападающий · ЦН','Главная цель — завершать атаки. Открывается за спину защитникам, борется за передачи, играет в штрафной и иногда связывает комбинации.',['Завершение','Открывания','Игра корпусом']],
+ rw:['Правый вингер · ПВ','Создаёт ширину справа, идёт в обводку, смещается под удар или доставляет мяч партнёрам в штрафную.',['1 в 1','Ускорение','Удар/подача']]
+};
+document.querySelectorAll('.position-dot').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.position-dot').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const d=positionInfo[btn.dataset.pos];document.getElementById('positionTitle').textContent=d[0];document.getElementById('positionDesc').textContent=d[1];document.getElementById('positionTags').innerHTML=d[2].map(x=>`<span>${x}</span>`).join('');
+}));
+
+// Champions League table snapshot after matchday 6, 8–9 December 2026 (UEFA).
+const standings=[
+['Реал Мадрид',6,6,0,0,'22:10','+12',18],['Барселона',6,5,0,1,'20:8','+12',15],['ПСЖ',6,4,2,0,'23:8','+15',14],['Комо',6,4,1,1,'20:6','+14',13],['Реал Бетис',6,4,1,1,'10:6','+4',13],['Боруссия Дортмунд',6,4,1,1,'10:7','+3',13],['Ливерпуль',6,4,0,2,'18:12','+6',12],['Спортинг',6,3,2,1,'10:6','+4',11],
+['Арсенал',6,3,2,1,'11:8','+3',11],['Астон Вилла',6,3,1,2,'13:8','+5',10],['Манчестер Сити',6,3,1,2,'15:11','+4',10],['Галатасарай',6,3,1,2,'12:12','0',10],['Интер',6,3,0,3,'11:8','+3',9],['Порту',6,3,0,3,'9:8','+1',9],['Брюгге',6,3,0,3,'12:12','0',9],['Вильярреал',6,3,0,3,'13:16','−3',9],
+['Фенербахче',6,2,3,1,'9:13','−4',9],['Бавария',6,2,2,2,'16:12','+4',8],['Атлетико Мадрид',6,2,2,2,'7:6','+1',8],['Манчестер Юнайтед',6,2,2,2,'11:11','0',8],['Шахтёр',6,2,1,3,'7:5','+2',7],['ЛАСК',6,2,1,3,'12:12','0',7],['Штутгарт',6,2,1,3,'7:7','0',7],['Викинг',6,2,1,3,'12:14','−2',7],
+['Наполи',6,2,1,3,'10:14','−4',7],['РБ Лейпциг',6,2,1,3,'9:13','−4',7],['Лилль',6,2,1,3,'7:11','−4',7],['Буде-Глимт',6,2,1,3,'5:13','−8',7],['Рома',6,1,3,2,'12:10','+2',6],['Ланс',6,2,0,4,'9:19','−10',6],['ПСВ',6,1,2,3,'5:10','−5',5],['Славия Прага',6,1,1,4,'10:13','−3',4],['АЕК',6,1,1,4,'8:15','−7',4],['Фейеноорд',6,1,0,5,'6:15','−9',3],['Сабах',6,1,0,5,'7:18','−11',3],['Слован Братислава',6,0,0,6,'1:22','−21',0]
+];
+document.getElementById('uclStandings').innerHTML=standings.map((r,i)=>`<tr class="${i<8?'zone-direct':i<24?'zone-playoff':'zone-out'} ${r[0]==='Бавария'?'bayern-row':''}"><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td><b>${r[7]}</b></td></tr>`).join('');
+const md6=[['Викинг','3:2','Фейеноорд'],['Вильярреал','4:2','Сабах'],['АЕК','3:3','Галатасарай'],['Рома','0:0','Спортинг'],['Астон Вилла','1:1','ПСЖ'],['Барселона','2:1','Манчестер Сити'],['Бавария','3:5','Славия Прага'],['Манчестер Юнайтед','1:1','РБ Лейпциг'],['Наполи','2:1','Брюгге'],['Реал Бетис','0:0','Комо'],['Слован Братислава','0:3','Шахтёр'],['Арсенал','2:4','Реал Мадрид'],['Боруссия Дортмунд','2:1','Интер'],['ЛАСК','2:2','Фенербахче'],['Ливерпуль','1:2','Порту'],['Ланс','4:0','Буде-Глимт'],['ПСВ','1:1','Атлетико Мадрид'],['Штутгарт','0:1','Лилль']];
+document.getElementById('uclResults').innerHTML=md6.map(m=>`<div class="result-card"><span>${m[0]}</span><b>${m[1]}</b><span>${m[2]}</span></div>`).join('');
